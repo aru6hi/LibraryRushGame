@@ -55,7 +55,7 @@ const GroceryGame = () => {
     <div style={{ width: '100vw', height: '100vh', position: 'relative' }}>
       <Canvas
         camera={{ position: [0, 1.6, -10], fov: 75 }}
-        style={{ background: '#d6e8f5' }}
+        style={{ background: '#c9b8a0' }}
       >
         <GameScene
           shoppingList={shoppingList}
