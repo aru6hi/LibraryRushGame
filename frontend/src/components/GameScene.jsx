@@ -277,211 +277,84 @@ const Shelf = ({ position }) => {
   );
 };
 
-// Enhanced grocery item models
-const GroceryItemModel = ({ name, hovered }) => {
-  const color = ITEM_COLORS[name] || '#FF6B6B';
+// Enhanced book models
+const BookModel = ({ name, hovered }) => {
+  const color = ITEM_COLORS[name] || '#4169E1';
   
-  // Different models based on item type
-  const renderItemModel = () => {
-    switch(name) {
-      case 'Milk':
-      case 'Juice':
-      case 'Water':
-        // Carton/bottle
-        return (
-          <group>
-            <mesh position={[0, 0.15, 0]}>
-              <boxGeometry args={[0.15, 0.3, 0.1]} />
-              <meshStandardMaterial color={color} roughness={0.3} metalness={0.1} />
-            </mesh>
-            <mesh position={[0, 0.32, 0]}>
-              <boxGeometry args={[0.16, 0.04, 0.11]} />
-              <meshStandardMaterial color="#ff0000" />
-            </mesh>
-          </group>
-        );
-      
-      case 'Bread':
-      case 'Butter':
-        // Loaf/package shape
-        return (
-          <mesh>
-            <boxGeometry args={[0.25, 0.12, 0.15]} />
-            <meshStandardMaterial color={color} roughness={0.6} />
-          </mesh>
-        );
-      
-      case 'Eggs':
-        // Egg carton
-        return (
-          <group>
-            <mesh>
-              <boxGeometry args={[0.2, 0.08, 0.15]} />
-              <meshStandardMaterial color={color} roughness={0.8} />
-            </mesh>
-            {/* Egg bumps */}
-            {[-0.06, 0, 0.06].map((x, i) => (
-              <mesh key={i} position={[x, 0.05, 0]}>
-                <sphereGeometry args={[0.03, 8, 8]} />
-                <meshStandardMaterial color="#fffef0" />
-              </mesh>
-            ))}
-          </group>
-        );
-      
-      case 'Cheese':
-        // Cheese wedge
-        return (
-          <mesh rotation={[0, 0, Math.PI / 8]}>
-            <boxGeometry args={[0.18, 0.15, 0.12]} />
-            <meshStandardMaterial color={color} roughness={0.4} />
-          </mesh>
-        );
-      
-      case 'Apples':
-      case 'Oranges':
-      case 'Tomatoes':
-        // Round produce
-        return (
-          <group>
-            <mesh>
-              <sphereGeometry args={[0.12, 16, 16]} />
-              <meshStandardMaterial color={color} roughness={0.5} />
-            </mesh>
-            <mesh position={[0, 0.1, 0]}>
-              <cylinderGeometry args={[0.01, 0.01, 0.03, 8]} />
-              <meshStandardMaterial color="#2d5016" />
-            </mesh>
-          </group>
-        );
-      
-      case 'Bananas':
-        // Banana bunch
-        return (
-          <group>
-            {[0, 0.15, -0.15].map((z, i) => (
-              <mesh key={i} position={[0, 0, z]} rotation={[0, 0, i * 0.2]}>
-                <capsuleGeometry args={[0.04, 0.2, 8, 16]} />
-                <meshStandardMaterial color={color} roughness={0.5} />
-              </mesh>
-            ))}
-          </group>
-        );
-      
-      case 'Carrots':
-        // Carrot bundle
-        return (
-          <group>
-            {[-0.05, 0, 0.05].map((x, i) => (
-              <group key={i} position={[x, 0, 0]}>
-                <mesh rotation={[0, 0, Math.PI]}>
-                  <coneGeometry args={[0.03, 0.2, 8]} />
-                  <meshStandardMaterial color={color} roughness={0.6} />
-                </mesh>
-                <mesh position={[0, 0.12, 0]}>
-                  <cylinderGeometry args={[0.02, 0.02, 0.05, 6]} />
-                  <meshStandardMaterial color="#228b22" />
-                </mesh>
-              </group>
-            ))}
-          </group>
-        );
-      
-      case 'Chicken':
-      case 'Beef':
-      case 'Fish':
-        // Meat package
-        return (
-          <group>
-            <mesh>
-              <boxGeometry args={[0.22, 0.08, 0.18]} />
-              <meshStandardMaterial color={color} roughness={0.3} metalness={0.2} />
-            </mesh>
-            <mesh position={[0, 0.041, 0]}>
-              <boxGeometry args={[0.18, 0.001, 0.14]} />
-              <meshStandardMaterial color="#ffffff" />
-            </mesh>
-          </group>
-        );
-      
-      case 'Rice':
-      case 'Pasta':
-      case 'Flour':
-      case 'Sugar':
-        // Bag
-        return (
-          <mesh>
-            <boxGeometry args={[0.18, 0.25, 0.12]} />
-            <meshStandardMaterial color={color} roughness={0.7} />
-          </mesh>
-        );
-      
-      case 'Cereal':
-        // Cereal box
-        return (
-          <group>
-            <mesh>
-              <boxGeometry args={[0.16, 0.3, 0.08]} />
-              <meshStandardMaterial color={color} roughness={0.5} />
-            </mesh>
-            <mesh position={[0, 0.1, 0.041]}>
-              <boxGeometry args={[0.12, 0.12, 0.001]} />
-              <meshStandardMaterial color="#ffffff" />
-            </mesh>
-          </group>
-        );
-      
-      case 'Coffee':
-      case 'Tea':
-        // Can/jar
-        return (
-          <mesh>
-            <cylinderGeometry args={[0.08, 0.08, 0.2, 16]} />
-            <meshStandardMaterial color={color} roughness={0.3} metalness={0.6} />
-          </mesh>
-        );
-      
-      case 'Yogurt':
-        // Yogurt cup
-        return (
-          <mesh>
-            <cylinderGeometry args={[0.07, 0.08, 0.12, 16]} />
-            <meshStandardMaterial color={color} roughness={0.4} />
-          </mesh>
-        );
-      
-      case 'Soda':
-        // Can
-        return (
-          <mesh>
-            <cylinderGeometry args={[0.06, 0.06, 0.2, 16]} />
-            <meshStandardMaterial color={color} roughness={0.1} metalness={0.9} />
-          </mesh>
-        );
-      
-      case 'Chips':
-        // Chip bag
-        return (
-          <mesh>
-            <boxGeometry args={[0.2, 0.25, 0.08]} />
-            <meshStandardMaterial color={color} roughness={0.6} metalness={0.3} />
-          </mesh>
-        );
-      
-      default:
-        // Default box
-        return (
-          <mesh>
-            <boxGeometry args={[0.2, 0.2, 0.15]} />
-            <meshStandardMaterial color={color} />
-          </mesh>
-        );
-    }
+  // Different book thickness and sizes for variety
+  const getBookDimensions = () => {
+    const hash = name.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+    const variation = (hash % 3) / 10;
+    
+    return {
+      width: 0.15 + variation * 0.05,
+      height: 0.25 + variation * 0.03,
+      depth: 0.03 + variation * 0.01
+    };
   };
-
+  
+  const dims = getBookDimensions();
+  
   return (
     <group scale={hovered ? 1.3 : 1}>
-      {renderItemModel()}
+      {/* Book cover */}
+      <mesh>
+        <boxGeometry args={[dims.width, dims.height, dims.depth]} />
+        <meshStandardMaterial 
+          color={color} 
+          roughness={0.6} 
+          metalness={0.1}
+        />
+      </mesh>
+      
+      {/* Book spine (darker) */}
+      <mesh position={[-dims.width / 2, 0, 0]}>
+        <boxGeometry args={[0.002, dims.height, dims.depth]} />
+        <meshStandardMaterial 
+          color={new THREE.Color(color).multiplyScalar(0.7).getHex()} 
+          roughness={0.7}
+        />
+      </mesh>
+      
+      {/* Pages (white edges) */}
+      <mesh position={[dims.width / 2 - 0.001, 0, 0]}>
+        <boxGeometry args={[0.005, dims.height - 0.01, dims.depth - 0.005]} />
+        <meshStandardMaterial color="#f5f5dc" roughness={0.9} />
+      </mesh>
+      
+      {/* Top pages edge */}
+      <mesh position={[dims.width / 2 - 0.003, dims.height / 2 - 0.001, 0]}>
+        <boxGeometry args={[0.01, 0.002, dims.depth - 0.005]} />
+        <meshStandardMaterial color="#f5f5dc" roughness={0.9} />
+      </mesh>
+      
+      {/* Bottom pages edge */}
+      <mesh position={[dims.width / 2 - 0.003, -dims.height / 2 + 0.001, 0]}>
+        <boxGeometry args={[0.01, 0.002, dims.depth - 0.005]} />
+        <meshStandardMaterial color="#f5f5dc" roughness={0.9} />
+      </mesh>
+      
+      {/* Title placeholder on spine (gold lettering effect) */}
+      <mesh position={[-dims.width / 2 + 0.002, 0, 0]} rotation={[0, Math.PI / 2, Math.PI / 2]}>
+        <boxGeometry args={[dims.depth * 0.6, dims.height * 0.1, 0.001]} />
+        <meshStandardMaterial 
+          color="#d4af37" 
+          metalness={0.8} 
+          roughness={0.2}
+          emissive="#d4af37"
+          emissiveIntensity={0.3}
+        />
+      </mesh>
+      
+      {/* Book title label on front */}
+      <mesh position={[0, 0, dims.depth / 2 + 0.001]}>
+        <boxGeometry args={[dims.width * 0.8, dims.height * 0.3, 0.001]} />
+        <meshStandardMaterial 
+          color="#ffffff" 
+          roughness={0.8}
+        />
+      </mesh>
+      
       {/* Glow effect when hovered */}
       {hovered && (
         <mesh>
