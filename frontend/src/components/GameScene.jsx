@@ -695,7 +695,7 @@ const GameScene = ({ shoppingList, foundItems, onItemFound }) => {
       
       <fog attach="fog" args={['#d6e8f5', 35, 55]} />
 
-      <StoreFloor />
+      <LibraryFloor />
       <Ceiling />
 
       {/* Store walls with better materials */}
