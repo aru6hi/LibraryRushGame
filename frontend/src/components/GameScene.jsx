@@ -246,43 +246,51 @@ const Ceiling = () => {
   );
 };
 
-// Enhanced shelf component
+// Enhanced bookshelf component
 const Shelf = ({ position }) => {
   return (
     <group position={position}>
-      {/* Metal frame - sides */}
+      {/* Wooden frame - sides */}
       <mesh position={[-1.4, 1, 0]}>
-        <boxGeometry args={[0.08, 2, 0.4]} />
-        <meshStandardMaterial color="#606060" metalness={0.8} roughness={0.3} />
+        <boxGeometry args={[0.12, 2, 0.4]} />
+        <meshStandardMaterial color="#4a3520" roughness={0.7} />
       </mesh>
       <mesh position={[1.4, 1, 0]}>
-        <boxGeometry args={[0.08, 2, 0.4]} />
-        <meshStandardMaterial color="#606060" metalness={0.8} roughness={0.3} />
+        <boxGeometry args={[0.12, 2, 0.4]} />
+        <meshStandardMaterial color="#4a3520" roughness={0.7} />
       </mesh>
       
       {/* Wooden shelves */}
       {[0.3, 0.9, 1.5, 1.9].map((y, i) => (
         <mesh key={i} position={[0, y, 0]}>
-          <boxGeometry args={[2.8, 0.06, 0.35]} />
+          <boxGeometry args={[2.8, 0.08, 0.38]} />
           <meshStandardMaterial 
-            color={i % 2 === 0 ? "#d4a574" : "#c89563"} 
-            roughness={0.7}
+            color={i % 2 === 0 ? "#5d4a37" : "#6b5444"} 
+            roughness={0.8}
           />
         </mesh>
       ))}
       
       {/* Back panel */}
-      <mesh position={[0, 1, -0.15]}>
-        <boxGeometry args={[2.8, 2, 0.02]} />
-        <meshStandardMaterial color="#f5f5f5" />
+      <mesh position={[0, 1, -0.17]}>
+        <boxGeometry args={[2.8, 2, 0.03]} />
+        <meshStandardMaterial color="#3d2f24" roughness={0.9} />
       </mesh>
       
-      {/* Price tag holders */}
-      {[-0.9, 0, 0.9].map((x, i) => (
-        <mesh key={i} position={[x, 0.25, 0.2]}>
-          <boxGeometry args={[0.3, 0.02, 0.15]} />
-          <meshStandardMaterial color="#ffffff" />
-        </mesh>
+      {/* Decorative molding on top */}
+      <mesh position={[0, 2.05, 0]}>
+        <boxGeometry args={[2.9, 0.08, 0.42]} />
+        <meshStandardMaterial color="#3a2b1f" roughness={0.7} />
+      </mesh>
+      
+      {/* Section dividers for book categories */}
+      {[-0.95, 0, 0.95].map((x, i) => (
+        <group key={i}>
+          <mesh position={[x, 0.25, 0.2]}>
+            <boxGeometry args={[0.02, 0.4, 0.01]} />
+            <meshStandardMaterial color="#2a1f17" />
+          </mesh>
+        </group>
       ))}
     </group>
   );
