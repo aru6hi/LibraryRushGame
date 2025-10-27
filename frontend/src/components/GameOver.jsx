@@ -27,7 +27,7 @@ const GameOver = ({ gameState, score, foundItems, totalItems, onRestart }) => {
           fontSize: '60px',
           marginBottom: '20px'
         }}>
-          {isWin ? '🎉' : '⏰'}
+          {isWin ? '📚' : '⏰'}
         </div>
         
         <h1 style={{
