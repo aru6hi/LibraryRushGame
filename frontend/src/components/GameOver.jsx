@@ -70,7 +70,7 @@ const GameOver = ({ gameState, score, foundItems, totalItems, onRestart }) => {
             <div style={{ fontSize: '24px', fontWeight: 'bold', color: '#333' }}>
               {foundItems}/{totalItems}
             </div>
-            <div style={{ fontSize: '14px', color: '#666' }}>Items Found</div>
+            <div style={{ fontSize: '14px', color: '#666' }}>Books Found</div>
           </div>
         </div>
 
