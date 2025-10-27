@@ -760,7 +760,7 @@ const GameScene = ({ shoppingList, foundItems, onItemFound }) => {
             anchorX="center"
             anchorY="middle"
           >
-            Aisle {i + 1}
+            Section {String.fromCharCode(65 + i)}
           </Text>
         </group>
       ))}
