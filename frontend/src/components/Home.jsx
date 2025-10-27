@@ -131,7 +131,7 @@ const Home = () => {
             color: 'white'
           }}>
             <Target size={32} style={{ marginBottom: '10px' }} />
-            <div style={{ fontWeight: 'bold', fontSize: '16px' }}>8 Items</div>
+            <div style={{ fontWeight: 'bold', fontSize: '16px' }}>5 Books</div>
             <div style={{ fontSize: '14px', opacity: 0.9 }}>To Find</div>
           </div>
 
