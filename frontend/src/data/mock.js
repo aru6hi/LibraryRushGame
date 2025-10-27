@@ -1,45 +1,39 @@
-// Mock data for grocery store items
-export const GROCERY_ITEMS = [
-  'Milk', 'Bread', 'Eggs', 'Cheese', 'Butter',
-  'Apples', 'Bananas', 'Oranges', 'Carrots', 'Tomatoes',
-  'Chicken', 'Beef', 'Fish', 'Rice', 'Pasta',
-  'Cereal', 'Coffee', 'Tea', 'Sugar', 'Flour',
-  'Yogurt', 'Juice', 'Water', 'Soda', 'Chips'
+// Mock data for library book subjects
+export const BOOK_SUBJECTS = [
+  'Mathematics', 'Physics', 'Chemistry', 'Biology', 'History',
+  'Geography', 'Literature', 'Philosophy', 'Psychology', 'Computer Science',
+  'Economics', 'Art', 'Music', 'Engineering', 'Medicine',
+  'Law', 'Astronomy', 'Anthropology', 'Linguistics', 'Architecture'
 ];
 
-// Generate random shopping list
-export const generateShoppingList = (count = 8) => {
-  const shuffled = [...GROCERY_ITEMS].sort(() => Math.random() - 0.5);
+// Generate random book list
+export const generateShoppingList = (count = 5) => {
+  const shuffled = [...BOOK_SUBJECTS].sort(() => Math.random() - 0.5);
   return shuffled.slice(0, count);
 };
 
-// Item colors for 3D visualization
+// Book colors for 3D visualization (spine colors)
 export const ITEM_COLORS = {
-  'Milk': '#FFFFFF',
-  'Bread': '#D4A574',
-  'Eggs': '#F5DEB3',
-  'Cheese': '#FFD700',
-  'Butter': '#FFEB99',
-  'Apples': '#FF3333',
-  'Bananas': '#FFE135',
-  'Oranges': '#FF8C00',
-  'Carrots': '#FF6600',
-  'Tomatoes': '#FF4444',
-  'Chicken': '#FFE4C4',
-  'Beef': '#8B0000',
-  'Fish': '#87CEEB',
-  'Rice': '#F5F5DC',
-  'Pasta': '#F4E4C1',
-  'Cereal': '#CD853F',
-  'Coffee': '#6F4E37',
-  'Tea': '#D2691E',
-  'Sugar': '#FFFFFF',
-  'Flour': '#FFFAF0',
-  'Yogurt': '#FFF0F5',
-  'Juice': '#FFA500',
-  'Water': '#87CEEB',
-  'Soda': '#228B22',
-  'Chips': '#FFD700'
+  'Mathematics': '#4169E1',
+  'Physics': '#1E90FF',
+  'Chemistry': '#32CD32',
+  'Biology': '#228B22',
+  'History': '#8B4513',
+  'Geography': '#4682B4',
+  'Literature': '#9370DB',
+  'Philosophy': '#800080',
+  'Psychology': '#FF69B4',
+  'Computer Science': '#00CED1',
+  'Economics': '#FFD700',
+  'Art': '#FF6347',
+  'Music': '#FF1493',
+  'Engineering': '#696969',
+  'Medicine': '#DC143C',
+  'Law': '#2F4F4F',
+  'Astronomy': '#191970',
+  'Anthropology': '#CD853F',
+  'Linguistics': '#DDA0DD',
+  'Architecture': '#708090'
 };
 
 export const GAME_CONFIG = {
