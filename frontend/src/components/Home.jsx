@@ -84,7 +84,7 @@ const Home = () => {
           fontSize: '72px',
           marginBottom: '20px'
         }}>
-          <ShoppingCart size={80} color="#667eea" style={{ display: 'inline-block' }} />
+          📚
         </div>
 
         <h1 style={{
@@ -95,7 +95,7 @@ const Home = () => {
           WebkitTextFillColor: 'transparent',
           marginBottom: '15px'
         }}>
-          Grocery Rush 3D
+          Library Quest 3D
         </h1>
 
         <p style={{
@@ -104,7 +104,7 @@ const Home = () => {
           marginBottom: '40px',
           lineHeight: '1.6'
         }}>
-          Race against time in a 3D grocery store! Find all items on your shopping list before time runs out.
+          Race against time in a 3D library! Find all books on your reading list before time runs out.
         </p>
 
         <div style={{
