@@ -687,13 +687,13 @@ const GameScene = ({ shoppingList, foundItems, onItemFound }) => {
 
   return (
     <>
-      {/* Enhanced lighting */}
-      <ambientLight intensity={0.6} />
-      <directionalLight position={[15, 20, 15]} intensity={1} castShadow />
-      <directionalLight position={[-15, 20, -15]} intensity={0.7} />
-      <hemisphereLight intensity={0.4} groundColor="#cccccc" />
+      {/* Warm library lighting */}
+      <ambientLight intensity={0.5} color="#ffefd5" />
+      <directionalLight position={[15, 20, 15]} intensity={0.9} color="#ffe4b5" castShadow />
+      <directionalLight position={[-15, 20, -15]} intensity={0.6} color="#ffe4b5" />
+      <hemisphereLight intensity={0.3} color="#ffe4b5" groundColor="#8B4513" />
       
-      <fog attach="fog" args={['#d6e8f5', 35, 55]} />
+      <fog attach="fog" args={['#c9b8a0', 35, 55]} />
 
       <LibraryFloor />
       <Ceiling />
