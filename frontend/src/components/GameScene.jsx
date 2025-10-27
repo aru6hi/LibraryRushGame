@@ -171,39 +171,50 @@ const Weapon = ({ isShooting }) => {
   );
 };
 
-// Store environment components
-const StoreFloor = () => {
+// Library environment components
+const LibraryFloor = () => {
   return (
     <group>
-      {/* Main floor with tile pattern */}
+      {/* Main floor with warm wood pattern */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow>
         <planeGeometry args={[GAME_CONFIG.STORE_SIZE, GAME_CONFIG.STORE_SIZE]} />
         <meshStandardMaterial 
-          color="#e8e8e8"
-          roughness={0.3}
-          metalness={0.1}
+          color="#8B4513"
+          roughness={0.8}
+          metalness={0.05}
         />
       </mesh>
       
-      {/* Floor tiles grid pattern */}
-      {Array.from({ length: 20 }).map((_, i) => (
+      {/* Wood planks pattern */}
+      {Array.from({ length: 30 }).map((_, i) => (
         <mesh 
-          key={`line-x-${i}`} 
-          position={[-GAME_CONFIG.STORE_SIZE/2 + i*2, 0.01, 0]} 
+          key={`plank-${i}`} 
+          position={[-GAME_CONFIG.STORE_SIZE/2 + i*1.5, 0.01, 0]} 
           rotation={[-Math.PI / 2, 0, 0]}
         >
-          <planeGeometry args={[0.05, GAME_CONFIG.STORE_SIZE]} />
-          <meshBasicMaterial color="#d0d0d0" transparent opacity={0.3} />
+          <planeGeometry args={[0.08, GAME_CONFIG.STORE_SIZE]} />
+          <meshBasicMaterial color="#6B3410" transparent opacity={0.4} />
         </mesh>
       ))}
-      {Array.from({ length: 20 }).map((_, i) => (
+      
+      {/* Center carpet runner */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]}>
+        <planeGeometry args={[6, GAME_CONFIG.STORE_SIZE * 0.8]} />
+        <meshStandardMaterial 
+          color="#8B0000"
+          roughness={0.9}
+        />
+      </mesh>
+      
+      {/* Carpet pattern lines */}
+      {Array.from({ length: 10 }).map((_, i) => (
         <mesh 
-          key={`line-z-${i}`} 
-          position={[0, 0.01, -GAME_CONFIG.STORE_SIZE/2 + i*2]} 
+          key={`carpet-line-${i}`} 
+          position={[0, 0.03, -GAME_CONFIG.STORE_SIZE/2 * 0.8 + i*3]} 
           rotation={[-Math.PI / 2, 0, 0]}
         >
-          <planeGeometry args={[GAME_CONFIG.STORE_SIZE, 0.05]} />
-          <meshBasicMaterial color="#d0d0d0" transparent opacity={0.3} />
+          <planeGeometry args={[5.5, 0.1]} />
+          <meshBasicMaterial color="#A52A2A" transparent opacity={0.6} />
         </mesh>
       ))}
     </group>
