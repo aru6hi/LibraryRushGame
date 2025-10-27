@@ -401,7 +401,7 @@ const GroceryItem = ({ name, position, onCollect, isFound }) => {
         onPointerEnter={() => setHovered(true)}
         onPointerLeave={() => setHovered(false)}
       >
-        <GroceryItemModel name={name} hovered={hovered} />
+        <BookModel name={name} hovered={hovered} />
       </group>
       
       {/* Item label */}
