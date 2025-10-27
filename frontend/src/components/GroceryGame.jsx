@@ -7,7 +7,7 @@ import { generateShoppingList, GAME_CONFIG } from '../data/mock';
 
 const GroceryGame = () => {
   const [gameState, setGameState] = useState('playing');
-  const [shoppingList, setShoppingList] = useState(() => generateShoppingList(8));
+  const [shoppingList, setShoppingList] = useState(() => generateShoppingList(5));
   const [foundItems, setFoundItems] = useState([]);
   const [score, setScore] = useState(0);
   const [timeLeft, setTimeLeft] = useState(GAME_CONFIG.TIME_LIMIT);
