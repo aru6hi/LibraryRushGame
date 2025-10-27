@@ -121,7 +121,7 @@ const GameHUD = ({ shoppingList, foundItems, score, timeLeft, onTimeUpdate }) =>
         </div>
       </div>
 
-      {/* Shopping list */}
+      {/* Reading list */}
       <div style={{
         background: 'rgba(0, 0, 0, 0.7)',
         padding: '20px',
@@ -129,7 +129,7 @@ const GameHUD = ({ shoppingList, foundItems, score, timeLeft, onTimeUpdate }) =>
         maxWidth: '300px'
       }}>
         <h3 style={{ margin: '0 0 15px 0', fontSize: '20px', fontWeight: 'bold' }}>
-          Shopping List ({foundItems.length}/{shoppingList.length})
+          Reading List ({foundItems.length}/{shoppingList.length})
         </h3>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
           {shoppingList.map((item, index) => {
