@@ -698,65 +698,65 @@ const GameScene = ({ shoppingList, foundItems, onItemFound }) => {
       <LibraryFloor />
       <Ceiling />
 
-      {/* Store walls with better materials */}
+      {/* Library walls with warm colors */}
       <mesh position={[0, 2, -GAME_CONFIG.STORE_SIZE/2]} receiveShadow>
         <boxGeometry args={[GAME_CONFIG.STORE_SIZE, 4, 0.5]} />
-        <meshStandardMaterial color="#f5f5f0" roughness={0.6} />
+        <meshStandardMaterial color="#d4c5b0" roughness={0.8} />
       </mesh>
       <mesh position={[0, 2, GAME_CONFIG.STORE_SIZE/2]} receiveShadow>
         <boxGeometry args={[GAME_CONFIG.STORE_SIZE, 4, 0.5]} />
-        <meshStandardMaterial color="#f5f5f0" roughness={0.6} />
+        <meshStandardMaterial color="#d4c5b0" roughness={0.8} />
       </mesh>
       <mesh position={[-GAME_CONFIG.STORE_SIZE/2, 2, 0]} receiveShadow>
         <boxGeometry args={[0.5, 4, GAME_CONFIG.STORE_SIZE]} />
-        <meshStandardMaterial color="#f5f5f0" roughness={0.6} />
+        <meshStandardMaterial color="#d4c5b0" roughness={0.8} />
       </mesh>
       <mesh position={[GAME_CONFIG.STORE_SIZE/2, 2, 0]} receiveShadow>
         <boxGeometry args={[0.5, 4, GAME_CONFIG.STORE_SIZE]} />
-        <meshStandardMaterial color="#f5f5f0" roughness={0.6} />
+        <meshStandardMaterial color="#d4c5b0" roughness={0.8} />
       </mesh>
 
-      {/* Store entrance sign */}
+      {/* Library entrance sign */}
       <group position={[0, 3, -19]}>
         <mesh>
           <boxGeometry args={[8, 0.8, 0.2]} />
-          <meshStandardMaterial color="#ff6b35" emissive="#ff6b35" emissiveIntensity={0.3} />
+          <meshStandardMaterial color="#2C1810" emissive="#5d4a37" emissiveIntensity={0.2} />
         </mesh>
         <Text
           position={[0, 0, 0.11]}
           fontSize={0.4}
-          color="#ffffff"
+          color="#d4af37"
           anchorX="center"
           anchorY="middle"
           fontWeight="bold"
         >
-          GROCERY RUSH
+          LIBRARY QUEST
         </Text>
       </group>
 
-      {/* Checkout counter area */}
+      {/* Reading desk area */}
       <group position={[0, 0, -15]}>
         <mesh position={[0, 0.5, 0]}>
           <boxGeometry args={[6, 1, 1.5]} />
-          <meshStandardMaterial color="#4a5568" roughness={0.4} />
+          <meshStandardMaterial color="#5d4a37" roughness={0.7} />
         </mesh>
         <mesh position={[0, 1.2, 0]}>
           <boxGeometry args={[5.5, 0.1, 1.2]} />
-          <meshStandardMaterial color="#2d3748" roughness={0.3} metalness={0.5} />
+          <meshStandardMaterial color="#4a3520" roughness={0.6} />
         </mesh>
       </group>
 
-      {/* Aisle signs */}
+      {/* Section signs */}
       {[-8, -4, 4, 8].map((x, i) => (
         <group key={`sign-${i}`} position={[x, 3.2, 0]}>
           <mesh>
             <boxGeometry args={[1.5, 0.4, 0.05]} />
-            <meshStandardMaterial color="#3b82f6" />
+            <meshStandardMaterial color="#4a3520" roughness={0.7} />
           </mesh>
           <Text
             position={[0, 0, 0.03]}
             fontSize={0.18}
-            color="#ffffff"
+            color="#d4af37"
             anchorX="center"
             anchorY="middle"
           >
