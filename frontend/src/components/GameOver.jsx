@@ -45,7 +45,7 @@ const GameOver = ({ gameState, score, foundItems, totalItems, onRestart }) => {
           marginBottom: '30px'
         }}>
           {isWin 
-            ? 'You found all items!' 
+            ? 'You found all books!' 
             : 'Better luck next time!'}
         </p>
 
