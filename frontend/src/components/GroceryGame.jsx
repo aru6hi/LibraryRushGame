@@ -33,7 +33,7 @@ const GroceryGame = () => {
 
   const handleRestart = () => {
     setGameState('playing');
-    setShoppingList(generateShoppingList(8));
+    setShoppingList(generateShoppingList(5));
     setFoundItems([]);
     setScore(0);
     setTimeLeft(GAME_CONFIG.TIME_LIMIT);
